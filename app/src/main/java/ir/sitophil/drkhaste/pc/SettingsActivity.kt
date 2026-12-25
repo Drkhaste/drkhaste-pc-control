@@ -341,7 +341,7 @@ class SettingsActivity : Activity() {
         }
         lastTestStatus = "در حال تست…"
         refresh()
-        Thread {
+        Thread({
             val res = PcClient.call(url, token, "sysinfo", JSONObject())
             val error = res.optString("error")
             val ok = error.isBlank() && res.optBoolean("ok", true)
