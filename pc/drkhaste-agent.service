@@ -1,0 +1,27 @@
+# DrKhaste PC Agent — systemd user service (Linux)
+#
+# 1) Edit paths below if your project is not at ~/drkhaste-pc-control
+# 2) mkdir -p ~/.config/systemd/user
+# 3) cp pc/drkhaste-agent.service ~/.config/systemd/user/
+# 4) systemctl --user daemon-reload
+# 5) systemctl --user enable --now drkhaste-agent
+# 6) journalctl --user -u drkhaste-agent -f
+#
+# Note: run the first launch manually (pc/run-agent-linux-macos.sh) once so
+# .venv and dependencies are installed.
+
+[Unit]
+Description=DrKhaste PC Agent (relay connection)
+After=network-online.target graphical-session.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/drkhaste-pc-control/pc
+EnvironmentFile=%h/drkhaste-pc-control/pc/.env
+ExecStart=%h/drkhaste-pc-control/pc/.venv/bin/python %h/drkhaste-pc-control/pc/agent.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,14 @@
+{
+  "name": "drkhaste-relay-worker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cloudflare Worker WebSocket relay for Dr Khaste PC Control app and laptop agent",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
